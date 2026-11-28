@@ -89,33 +89,40 @@ export function apply(ctx, config) {
     } catch {
       return
     }
-    try {
-      const response = await fetch(`${account.baseURL}/models`, {
-        headers: { ...attributionHeaders(), authorization: `Bearer ${apiKey}`, accept: 'application/json' },
-        signal: AbortSignal.timeout(15000),
-      })
-      if (!response.ok) return
-      const payload = await response.json()
-      const models = (Array.isArray(payload?.data) ? payload.data : [])
-        .filter((entry) => entry?.capabilities?.completion_chat === true)
-        .map((entry) => ({
-          id: entry.id,
-          name: typeof entry.name === 'string' && entry.name !== '' ? entry.name : entry.id,
-          aliases: Array.isArray(entry.aliases) ? entry.aliases : [],
-          contextWindow: Number.isFinite(entry.max_context_length) ? entry.max_context_length : undefined,
-          vision: entry.capabilities?.vision === true,
-          reasoning: entry.capabilities?.reasoning === true,
-        }))
-        .filter((entry) => typeof entry.id === 'string' && entry.id !== '')
-      if (models.length === 0) return
-      const changed = JSON.stringify(models) !== JSON.stringify(discovered.models)
-      if (changed) {
-        discovered.models = models
-        discovered.ids = models.map((model) => model.id)
-        ctx.emit('llm/models-updated', PROVIDER_ID)
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        const response = await fetch(`${account.baseURL}/models`, {
+          headers: { ...attributionHeaders(), authorization: `Bearer ${apiKey}`, accept: 'application/json' },
+          signal: AbortSignal.timeout(30000),
+        })
+        if (!response.ok) throw new Error(`provider answered ${response.status}`)
+        const payload = await response.json()
+        const models = (Array.isArray(payload?.data) ? payload.data : [])
+          .filter((entry) => entry?.capabilities?.completion_chat === true)
+          .map((entry) => ({
+            id: entry.id,
+            name: typeof entry.name === 'string' && entry.name !== '' ? entry.name : entry.id,
+            aliases: Array.isArray(entry.aliases) ? entry.aliases : [],
+            contextWindow: Number.isFinite(entry.max_context_length) ? entry.max_context_length : undefined,
+            vision: entry.capabilities?.vision === true,
+            reasoning: entry.capabilities?.reasoning === true,
+          }))
+          .filter((entry) => typeof entry.id === 'string' && entry.id !== '')
+        if (models.length === 0) throw new Error('empty model listing')
+        const changed = JSON.stringify(models) !== JSON.stringify(discovered.models)
+        if (changed) {
+          discovered.models = models
+          discovered.ids = models.map((model) => model.id)
+          ctx.emit('llm/models-updated', PROVIDER_ID)
+        }
+        return
+      } catch (error) {
+        if (attempt < 2) {
+          await new Promise((resolve) => setTimeout(resolve, 3000))
+          continue
+        }
+        ctx.logger?.warn?.(`${LOG_TAG} model listing failed: ${error instanceof Error ? error.message : String(error)}`)
       }
-    } catch (error) {
-      ctx.logger?.warn?.(`${LOG_TAG} model listing failed: ${error instanceof Error ? error.message : String(error)}`)
     }
   }
 
