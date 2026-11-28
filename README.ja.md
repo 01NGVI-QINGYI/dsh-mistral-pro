@@ -143,6 +143,10 @@ node --check index.js  # client.js と lib/*.js も同様
 
 テストはローカルのモック HTTP サーバーで Mistral の SSE ストリームと管理サイトを再現するため、外部通信や枠の消費は発生しません。
 
+## コントリビューター
+
+- [Martin Piñeiro](https://github.com/martin-p21): 0.1.3 → 0.1.8 のストリーミング堅牢化とパートナーモデル修正。
+
 ## License
 
 MIT · by 01NGVI-QINGYI

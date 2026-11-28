@@ -142,6 +142,10 @@ node --check index.js  # client.js 和 lib/*.js 同理
 
 测试通过本地 HTTP 服务模拟 Mistral SSE 流与管理后台接口，不发起外网请求，也不消耗额度。
 
+## 贡献者
+
+- [Martin Piñeiro](https://github.com/martin-p21)：0.1.3 → 0.1.8 的流式加固与 partner 模型修复。
+
 ## License
 
 MIT · by 01NGVI-QINGYI

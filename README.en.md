@@ -142,6 +142,10 @@ node --check index.js  # same for client.js and lib/*.js
 
 Tests run against a local mock HTTP server simulating Mistral SSE streams and the admin endpoints, with no external network calls.
 
+## Contributors
+
+- [Martin Piñeiro](https://github.com/martin-p21): streaming hardening and partner-model fixes for 0.1.3 → 0.1.8.
+
 ## License
 
 MIT · by 01NGVI-QINGYI
