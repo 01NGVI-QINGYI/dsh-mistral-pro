@@ -57,7 +57,7 @@
     "@deepseek-ai/dsh-llm": ">=0.2.1-rc.5",
     "@deepseek-ai/schemastery": ">=3.19.0"
   },
-  "author": "dsh-mistral-pro contributors",
+  "author": "01NGVI-QINGYI",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/01NGVI-QINGYI/dsh-mistral-pro.git"
