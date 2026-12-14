@@ -2,7 +2,7 @@
 
 Connects Mistral subscriptions (Vibe Pro / Team) to DeepSeek Harness. Provides the `mistral-pro` model route, multi-account failover, and a usage popover in the composer toolbar.
 
-![version](https://img.shields.io/badge/version-0.1.2-555?style=flat-square) ![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.5-4c84f4?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square) ![EN · 中 · 日](https://img.shields.io/badge/EN%20%C2%B7%20%E4%B8%AD%20%C2%B7%20%E6%97%A5-555?style=flat-square)
+![version](https://img.shields.io/badge/version-0.1.10-555?style=flat-square) ![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.5%20%C2%B7%200.3.x-4c84f4?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square) ![EN · 中 · 日](https://img.shields.io/badge/EN%20%C2%B7%20%E4%B8%AD%20%C2%B7%20%E6%97%A5-555?style=flat-square)
 
 [中文](README.md) · [English](README.en.md) · [日本語](README.ja.md)
 
@@ -14,11 +14,14 @@ Connects Mistral subscriptions (Vibe Pro / Team) to DeepSeek Harness. Provides t
 
 Requires DSH `>= 0.2.1-rc.5` and Node `^22.19.0 || >=24.0.0`.
 
+> **DSH 0.3.x compatibility**: `@deepseek-ai/dsh-llm` dropped the `assertUsableApiKey` export in 0.3.0. This version carries an equivalent implementation (`lib/api-key.js`), so one build runs on both the 0.2.x and 0.3.x lines.
+
+
 Installing from a packed tarball is recommended:
 
 ```sh
 npm pack
-dsh plugin --profile desktop add /absolute/path/to/dsh-mistral-pro-0.1.0.tgz
+dsh plugin --profile desktop add /absolute/path/to/dsh-mistral-pro-0.1.10.tgz
 ```
 
 For local development, you can link the working directory directly:
