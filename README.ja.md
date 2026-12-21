@@ -1,4 +1,4 @@
-### dsh-mistral-pro
+# dsh-mistral-pro
 
 DeepSeek Harness で Mistral のサブスクリプション（Vibe Pro / Team）を利用するためのプラグインです。`mistral-pro` モデルルートの追加、複数アカウントのフェイルオーバー、入力欄ツールバーからの使用量確認に対応しています。
 
@@ -9,6 +9,11 @@ DeepSeek Harness で Mistral のサブスクリプション（Vibe Pro / Team）
 ---
 
 ![Mistral Pro 使用量パネル](docs/images/usage-ja.png)
+
+> **30 秒でわかる特徴**
+> - **プランの月次枠をそのまま利用**：API キーを 1 つ登録するだけで使え、まずプラン内の月次枠から消費されます。
+> - **複数アカウントを自動切り替え**：上限到達やレート制限時（出力開始前）に、自動で次のアカウントへ切り替わります。
+> - **残量をその場で確認**：入力欄横の `● Mistral` ボタンから、消化率とリセット時刻をすぐ確認できます。
 
 ## インストール
 
@@ -76,17 +81,15 @@ API キーは [Code › Vibe CLI](https://chat.mistral.ai/code/extensions) か�
 
 ツールバー上のボタンには、`Vibe`・`monthly`・`plan` を含むラベルを優先して最初に見つかった使用枠が表示されます。タブがバックグラウンドにある間はポーリングを一時停止し、フォアグラウンドに戻ると即座に更新します。
 
-使用量は `api.mistral.ai/v1/billing/budget` から、保存した API キーで直接取得します。追加設定は不要です。Vibe と API の月次予算（使用率、予算額、リセット日時）が返ります。
-
-このキーに usage 権限がない場合（請求エンドポイントが 403 を返す場合）は、管理サイトの Cookie でも取得できます。
+> **基本は API キーだけで OK**：使用量は `api.mistral.ai/v1/billing/budget` から保存済みキーで直接取得するため、追加設定は不要です（Vibe・API 月次予算の消化率とリセット日時を表示）。
+>
+> **Cookie が必要になるのは？** キーに請求情報の参照権限がない場合（403 エラー時）のみ、以下の手順で管理サイトの Cookie をフォールバック設定します：
 
 1. [Mistral Admin](https://admin.mistral.ai/organization/usage) にログインします。
 2. ブラウザの DevTools → Network を開き、`admin.mistral.ai` 宛ての任意のリクエストから `Cookie` ヘッダー全体をコピーします（`ory_session_*` が必須です。`csrftoken` が含まれている場合は `X-CSRFTOKEN` ヘッダーも自動付与されます）。
 3. **Settings → Mistral Pro → Advanced** に貼り付け、**Set cookie** を押します。
 
 Cookie を使う場合は `GET /subscription`、`GET /api/billing/v2/usage?month=&year=`、`GET /api/billing/credits` の 3 つのエンドポイントを個別に呼び出します。一部が失敗しても他の項目はそのまま表示されます。セッション切れでログイン画面へリダイレクトされた場合は、Cookie の再設定を促すメッセージが表示されます。
-
-キーで請求を読める場合は Cookie は不要です。読めない場合のみパネルに案内が出ます。
 
 ## リクエスト処理とフェイルオーバー
 
@@ -109,7 +112,8 @@ Cookie を使う場合は `GET /subscription`、`GET /api/billing/v2/usage?month
 
 ## 診断用ルート
 
-状態確認やトラブルシューティング用に、同一オリジンの読み取り専用ルートを提供しています。
+<details>
+<summary>状態確認・トラブルシューティング用の読み取り専用ルートを表示</summary>
 
 | ルート | 内容 |
 | --- | --- |
@@ -120,6 +124,8 @@ Cookie を使う場合は `GET /subscription`、`GET /api/billing/v2/usage?month
 | `/plugins/dsh-mistral-pro/test?account=` | 指定アカウントでの `/v1/models` 疎通確認 |
 | `/plugins/dsh-mistral-pro/refresh` | モデルカタログの即時更新 |
 | `/plugins/dsh-mistral-pro/settings` | 設定の名前空間と revision |
+
+</details>
 
 ## データとプライバシー
 

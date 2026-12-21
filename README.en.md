@@ -1,4 +1,4 @@
-### dsh-mistral-pro
+# dsh-mistral-pro
 
 Connects Mistral subscriptions (Vibe Pro / Team) to DeepSeek Harness. Provides the `mistral-pro` model route, multi-account failover, and a usage popover in the composer toolbar.
 
@@ -9,6 +9,11 @@ Connects Mistral subscriptions (Vibe Pro / Team) to DeepSeek Harness. Provides t
 ---
 
 ![Mistral Pro usage panel](docs/images/usage-en.png)
+
+> **At a glance**
+> - **Use your plan allowance directly**: Paste one Mistral API key to call models; monthly plan quota is used first before pay-as-you-go billing.
+> - **Automatic multi-account failover**: Add multiple accounts in priority order; if one hits rate limits or runs out of quota (before streaming starts), it rolls over to the next.
+> - **Live quota popover**: Adds a `● Mistral` pill in the composer toolbar showing remaining quota and reset countdowns.
 
 ## Installation
 
@@ -76,17 +81,15 @@ The plugin adds a `● Mistral` button to the composer toolbar next to the OpenC
 
 The toolbar button displays the first recognized quota window, prioritizing labels matching `Vibe`, `monthly`, or `plan`. Background tabs pause polling and refresh immediately when brought back into focus.
 
-Usage comes from `api.mistral.ai/v1/billing/budget`, read with the API key you saved. No extra setup is needed. The endpoint returns the Vibe and API monthly budgets: percentage used, budget amount, and reset time.
-
-If the key lacks the usage permission (the billing endpoint answers 403), you can use an admin-site cookie instead:
+> **Default: API key alone is enough.** The usage popover reads monthly Vibe and API budgets (percentage used, total amount, reset time) directly from `api.mistral.ai/v1/billing/budget` with your saved key.
+>
+> **When do you need a cookie?** Only if your key lacks billing permissions (the endpoint returns 403) — in that case, add an admin-site cookie as a fallback:
 
 1. Sign in to [Mistral Admin](https://admin.mistral.ai/organization/usage).
 2. Open DevTools → Network, select any request to `admin.mistral.ai`, and copy the full `Cookie` request header. It must include `ory_session_*` (if `csrftoken` is present, the plugin sends `X-CSRFTOKEN` automatically).
 3. Paste the header under **Settings → Mistral Pro → Advanced** and click **Set cookie**.
 
 The cookie path queries `GET /subscription`, `GET /api/billing/v2/usage?month=&year=`, and `GET /api/billing/credits` independently, so a failure on one endpoint won't block the others. If the session expires and redirects to the login page, the panel prompts you to update the cookie.
-
-No cookie is needed when the key can read billing; the panel says what is missing when it cannot.
 
 ## Request Flow & Failover
 
@@ -109,7 +112,8 @@ All settings take effect immediately without restarting the plugin.
 
 ## Diagnostic Routes
 
-Same-origin read-only routes registered for troubleshooting:
+<details>
+<summary>Expand same-origin read-only troubleshooting routes</summary>
 
 | Route | Description |
 | --- | --- |
@@ -120,6 +124,8 @@ Same-origin read-only routes registered for troubleshooting:
 | `/plugins/dsh-mistral-pro/test?account=` | run a `/v1/models` check against a specific account |
 | `/plugins/dsh-mistral-pro/refresh` | force a live model catalog refresh |
 | `/plugins/dsh-mistral-pro/settings` | settings namespace and revision |
+
+</details>
 
 ## Data & Privacy
 

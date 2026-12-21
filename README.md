@@ -1,4 +1,4 @@
-### dsh-mistral-pro
+# dsh-mistral-pro
 
 在 DeepSeek Harness 中接入 Mistral 订阅（Vibe Pro / Team），提供 `mistral-pro` 模型路由、多账号故障切换和输入框工具栏的额度面板。
 
@@ -9,6 +9,11 @@
 ---
 
 ![Mistral Pro 额度面板](docs/images/usage-zh.png)
+
+> **一分钟看懂它能做什么**
+> - **直接用套餐额度**：填一个 Mistral API Key 就能调用，优先扣月度订阅额度，用完再走按量付费。
+> - **多账号自动切换**：可配多个账号并排顺序，某个号限流或额度耗尽时（还没开始输出前）自动换下一个。
+> - **随时看剩余额度**：输入框旁多一个 `● Mistral` 按钮，点开直接看剩余比例与重置倒计时。
 
 ## 安装
 
@@ -76,17 +81,15 @@ API Key 可在 [Code › Vibe CLI](https://chat.mistral.ai/code/extensions) 页�
 
 按钮上默认展示第一个匹配 `Vibe`、`monthly` 或 `plan` 的额度窗口。页面切到后台时暂停轮询，切回前台时立即刷新。
 
-额度数据来自 `api.mistral.ai/v1/billing/budget`，用你保存的 API Key 直接读取，不需要额外配置。接口返回 Vibe 和 API 两个月度预算：已用百分比、预算金额、重置时间。
-
-如果这个 Key 没有 usage 权限（账单接口返回 403），可以改用管理站点 Cookie：
+> **默认只填 API Key 就够**：额度面板会直接通过 `api.mistral.ai/v1/billing/budget` 读取 Vibe 和 API 的月度预算、已用比例与重置时间，无需额外配置。
+>
+> **什么时候才需要 Cookie？** 仅当你的 Key 没有账单权限（接口返回 403）时，按下面步骤填入管理站点 Cookie 作为兜底即可：
 
 1. 登录 [Mistral Admin](https://admin.mistral.ai/organization/usage)。
 2. 打开浏览器开发者工具 → Network，任选一条发往 `admin.mistral.ai` 的请求，复制完整的 `Cookie` 请求头（需包含 `ory_session_*`；若含 `csrftoken`，插件会自动附带 `X-CSRFTOKEN`）。
 3. 打开 **设置 → Mistral Pro → 高级设置**，粘贴并点击「设置 Cookie」。
 
 Cookie 路径会请求 `GET /subscription`、`GET /api/billing/v2/usage?month=&year=` 和 `GET /api/billing/credits`，单个接口失败不影响其余数据展示；会话过期跳转到登录页时会在面板内提示更换。
-
-Key 能读账单时不需要 Cookie；读不到时面板会说明原因。
 
 ## 请求与容灾
 
@@ -109,7 +112,8 @@ Key 能读账单时不需要 Cookie；读不到时面板会说明原因。
 
 ## 调试路由
 
-插件注册了以下同源只读路由，便于排查状态：
+<details>
+<summary>展开查看排查状态用的同源只读路由表</summary>
 
 | 路由 | 说明 |
 | --- | --- |
@@ -120,6 +124,8 @@ Key 能读账单时不需要 Cookie；读不到时面板会说明原因。
 | `/plugins/dsh-mistral-pro/test?account=` | 用指定账号测试一次 `/v1/models` |
 | `/plugins/dsh-mistral-pro/refresh` | 立即刷新远端模型目录 |
 | `/plugins/dsh-mistral-pro/settings` | 设置命名空间与 revision |
+
+</details>
 
 ## 数据与隐私
 
