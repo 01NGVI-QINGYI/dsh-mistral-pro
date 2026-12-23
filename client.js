@@ -332,49 +332,83 @@ window.__ModuleLoader__.load({
       card: {
         background: 'var(--dsw-alias-bg-layer-1)',
         border: '1px solid var(--dsw-alias-border-l1)',
-        borderRadius: 10,
-        padding: '12px 14px',
-        marginBottom: 12,
+        borderRadius: 15,
+        padding: '16px 18px',
+        marginBottom: 14,
         minWidth: 0,
         boxSizing: 'border-box',
       },
-      title: { color: 'var(--dsw-alias-label-primary)', fontSize: 14, fontWeight: 600, margin: 0 },
-      hint: { color: 'var(--dsw-alias-label-secondary)', fontSize: 12, lineHeight: 1.5, margin: '4px 0 0' },
-      label: { color: 'var(--dsw-alias-label-secondary)', fontSize: 12, display: 'block', marginBottom: 4 },
+      title: { color: 'var(--dsw-alias-label-primary)', fontSize: 17, fontWeight: 650, letterSpacing: '-0.015em', margin: 0 },
+      hint: { color: 'var(--dsw-alias-label-secondary)', fontSize: 12.5, lineHeight: 1.55, margin: '6px 0 0' },
+      label: { color: 'var(--dsw-alias-label-secondary)', fontSize: 12, fontWeight: 500, letterSpacing: '0.01em', display: 'block', marginBottom: 6 },
       input: {
         background: 'var(--dsw-alias-bg-base)',
         color: 'var(--dsw-alias-label-primary)',
         border: '1px solid var(--dsw-alias-border-l1)',
-        borderRadius: 6,
-        padding: '6px 8px',
+        borderRadius: 9,
+        padding: '9px 11px',
         fontSize: 13,
+        minHeight: 38,
         width: '100%',
         boxSizing: 'border-box',
+        transition: 'border-color .2s ease, box-shadow .2s ease, background .2s ease',
       },
       row: { display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' },
       button: {
         background: 'var(--dsw-alias-bg-layer-2)',
         color: 'var(--dsw-alias-label-primary)',
         border: '1px solid var(--dsw-alias-border-l1)',
-        borderRadius: 6,
-        padding: '5px 10px',
-        fontSize: 12,
+        borderRadius: 9,
+        padding: '7px 12px',
+        fontSize: 12.5,
+        fontWeight: 500,
+        minHeight: 34,
         cursor: 'pointer',
+        transition: 'background .2s ease, border-color .2s ease, transform .12s ease',
       },
       primary: {
-        background: 'var(--dsw-alias-label-primary)',
-        color: 'var(--dsw-alias-bg-base)',
-        border: '1px solid var(--dsw-alias-label-primary)',
-        borderRadius: 6,
-        padding: '6px 12px',
-        fontSize: 12,
+        background: 'var(--mp-blue-strong, #2f6fe0)',
+        color: '#fff',
+        border: '1px solid transparent',
+        borderRadius: 9,
+        padding: '8px 14px',
+        fontSize: 12.5,
         fontWeight: 600,
+        minHeight: 34,
         cursor: 'pointer',
+        transition: 'background .2s ease, transform .12s ease',
       },
-      ok: { color: 'var(--dsw-alias-state-success-primary)', fontSize: 12 },
-      warn: { color: 'var(--dsw-alias-state-warn-primary)', fontSize: 12 },
-      error: { color: 'var(--dsw-alias-state-error-primary)', fontSize: 12 },
-      bar: { height: 6, borderRadius: 3, background: 'var(--dsw-alias-bg-layer-2)', overflow: 'hidden', marginTop: 6 },
+      ok: { color: 'var(--dsw-alias-state-success-primary)', fontSize: 12, fontWeight: 500 },
+      warn: { color: 'var(--dsw-alias-state-warn-primary)', fontSize: 12, fontWeight: 500 },
+      error: { color: 'var(--dsw-alias-state-error-primary)', fontSize: 12.5, margin: '6px 0 0' },
+      bar: { height: 7, borderRadius: 999, background: 'var(--dsw-alias-bg-layer-2)', overflow: 'hidden', marginTop: 8 },
+    }
+
+    const STYLE_ID = 'dsh-mistral-pro-ui'
+    const STYLE_CSS = [
+      '.mp-ui{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--mp-blue:#4f8cff;--mp-blue-strong:#2f6fe0}',
+      '.mp-ui button{font-family:inherit}',
+      '.mp-ui button:hover:not(:disabled){filter:brightness(1.1)}',
+      '.mp-ui button:active:not(:disabled){transform:translateY(1px)}',
+      '.mp-ui input:focus,.mp-ui select:focus{border-color:var(--mp-blue)!important;box-shadow:0 0 0 3px color-mix(in oklab,var(--mp-blue) 24%,transparent)!important;outline:none}',
+      '.mp-ui input[type=checkbox]{accent-color:var(--mp-blue-strong);width:15px;height:15px}',
+      '.mp-ui summary{list-style:none}',
+      '.mp-ui summary::-webkit-details-marker{display:none}',
+      '.mp-row{transition:background .18s ease}',
+      '.mp-row:hover{background:color-mix(in oklab,var(--dsw-alias-bg-layer-1),var(--mp-blue) 7%)}',
+      '.mp-pill{border-radius:999px}',
+      '.mp-sheet{animation:mp-in .18s ease-out}',
+      '@keyframes mp-in{from{opacity:0;transform:translateY(6px) scale(.985)}to{opacity:1;transform:none}}',
+      '@media (prefers-reduced-motion:reduce){.mp-ui *,.mp-row{transition:none!important;animation:none!important}}',
+    ].join('')
+
+    function ensureStyles() {
+      if (typeof document === 'undefined') return
+      if (document.getElementById(STYLE_ID) !== null) return
+      const style = document.createElement('style')
+      style.id = STYLE_ID
+      style.textContent = STYLE_CSS
+      document.head.appendChild(style)
     }
 
     async function callRemote(ctx, namespace, method, ...args) {
@@ -604,7 +638,7 @@ window.__ModuleLoader__.load({
 
       return h(
         'div',
-        { style: { paddingBottom: 24, width: '100%', minWidth: 0, boxSizing: 'border-box' } },
+        { className: 'mp-ui', style: { paddingBottom: 24, width: '100%', minWidth: 0, boxSizing: 'border-box' } },
         h('h2', { style: { ...S.title, fontSize: 18, marginBottom: 2 } }, t('sectionTitle')),
         h('p', { style: { ...S.hint, marginBottom: 14 } }, t('sectionSubtitle')),
         h(Notice, { notice }),
@@ -619,7 +653,7 @@ window.__ModuleLoader__.load({
           accounts.map((account, index) =>
             h(
               'div',
-              { key: `${account.name}-${index}`, style: { ...S.card, background: 'var(--dsw-alias-bg-layer-2)', marginTop: 10 } },
+              { key: `${account.name}-${index}`, style: { ...S.card, background: 'var(--dsw-alias-bg-layer-2)', marginTop: 12, marginBottom: 0, borderRadius: 12, padding: '14px 16px' } },
               h(Field, { label: t('nameLabel') }, h('input', {
                 style: S.input,
                 value: account.name,
@@ -754,7 +788,7 @@ window.__ModuleLoader__.load({
                     .map((model) =>
                       h(
                         'div',
-                        { key: model.id, style: { borderBottom: '1px solid var(--dsw-alias-border-l1)', minWidth: 0 } },
+                        { key: model.id, className: 'mp-row', style: { borderBottom: '1px solid var(--dsw-alias-border-l1)', borderRadius: 8, minWidth: 0 } },
                         h(
                           'div',
                           { style: { display: 'flex', alignItems: 'center', gap: 8, padding: '6px 0', minWidth: 0 } },
@@ -957,17 +991,18 @@ window.__ModuleLoader__.load({
     const pillStyle = {
       display: 'inline-flex',
       alignItems: 'center',
-      gap: 6,
-      height: 26,
-      padding: '0 10px',
+      gap: 7,
+      height: 28,
+      padding: '0 11px',
       background: 'var(--dsw-alias-bg-layer-1)',
       border: '1px solid var(--dsw-alias-border-l1)',
       borderRadius: 999,
       fontSize: 12,
-      lineHeight: '24px',
-      color: 'var(--dsw-alias-label-secondary)',
+      fontWeight: 500,
+      color: 'var(--dsw-alias-label-primary)',
       cursor: 'pointer',
       whiteSpace: 'nowrap',
+      transition: 'background .2s ease, border-color .2s ease',
     }
 
     function dot(color) {
@@ -1043,7 +1078,7 @@ window.__ModuleLoader__.load({
       const percent = primary?.percent
       const configured = meta?.accounts?.some((account) => account.configured === true) === true
       const failed = error !== null || usage?.ok === false
-      const label = percent === undefined ? 'Mistral' : `Mistral ${Math.round(percent)}%`
+      const percentLabel = percent === undefined ? null : `${Math.round(percent)}%`
 
       return h(
         'button',
@@ -1054,7 +1089,10 @@ window.__ModuleLoader__.load({
           onClick: () => panel.toggle(),
         },
         h('span', { style: dot(toneFor(percent, failed, configured)) }),
-        h('span', null, label),
+        h('span', { style: { color: 'var(--dsw-alias-label-secondary)' } }, 'Mistral'),
+        percentLabel !== null
+          ? h('span', { style: { fontWeight: 600, fontVariantNumeric: 'tabular-nums' } }, percentLabel)
+          : null,
       )
     }
 
@@ -1128,29 +1166,32 @@ window.__ModuleLoader__.load({
         h(
           'div',
           {
+            className: 'mp-ui mp-sheet',
             style: {
-              width: 'min(440px, 92vw)',
-              maxHeight: '76vh',
+              width: 'min(420px, 92vw)',
+              maxHeight: '78vh',
               overflow: 'auto',
               background: 'var(--dsw-alias-bg-layer-1)',
-              border: '1px solid var(--dsw-alias-border-l2)',
-              borderRadius: 12,
-              padding: '16px 18px',
-              boxShadow: '0 18px 48px rgba(0, 0, 0, 0.28)',
+              border: '1px solid var(--dsw-alias-border-l1)',
+              borderRadius: 18,
+              padding: '20px 22px',
+              boxShadow: '0 24px 64px rgba(0, 0, 0, 0.45)',
             },
             onClick: (event) => event.stopPropagation(),
           },
           h(
             'div',
-            { style: { ...S.row, justifyContent: 'space-between', marginBottom: 6 } },
-            h('strong', { style: { ...S.title, fontSize: 15 } }, t('pillTitle')),
-            h('button', { style: S.button, onClick: () => panel.set(false) }, t('panelClose')),
+            { style: { ...S.row, justifyContent: 'space-between', marginBottom: 14 } },
+            h('strong', { style: { ...S.title, fontSize: 16 } }, t('pillTitle')),
+            h('button', { style: { ...S.button, padding: '5px 11px' }, onClick: () => panel.set(false) }, t('panelClose')),
           ),
           h(
             'div',
             { style: { ...S.row, justifyContent: 'space-between' } },
-            h('span', { style: S.hint }, usage?.account ?? meta?.accounts?.[0]?.name ?? ''),
-            h('span', { style: S.hint }, usage?.plan ?? ''),
+            h('span', { style: { ...S.hint, margin: 0 } }, usage?.account ?? meta?.accounts?.[0]?.name ?? ''),
+            usage?.plan
+              ? h('span', { className: 'mp-pill', style: { margin: 0, padding: '3px 10px', color: 'var(--mp-blue)', background: 'color-mix(in oklab, var(--mp-blue) 14%, transparent)', fontSize: 11.5, fontWeight: 600 } }, usage.plan)
+              : null,
           ),
 
           error !== null ? h('p', { style: S.error }, error) : null,
@@ -1187,8 +1228,8 @@ window.__ModuleLoader__.load({
               h(
                 'div',
                 { style: { ...S.row, justifyContent: 'space-between' } },
-                h('span', { style: { color: 'var(--dsw-alias-label-primary)', fontSize: 12 } }, window.labelKey ? t(window.labelKey) : window.label),
-                h('span', { style: S.hint }, window.percent === undefined ? '' : `${Math.round(window.percent)}%`),
+                h('span', { style: { color: 'var(--dsw-alias-label-primary)', fontSize: 12.5, fontWeight: 550 } }, window.labelKey ? t(window.labelKey) : window.label),
+                h('span', { style: { ...S.hint, margin: 0, color: 'var(--dsw-alias-label-primary)', fontWeight: 600, fontVariantNumeric: 'tabular-nums' } }, window.percent === undefined ? '' : `${Math.round(window.percent)}%`),
               ),
               h(
                 'div',
@@ -1200,7 +1241,9 @@ window.__ModuleLoader__.load({
                     background:
                       (window.percent ?? 0) >= 90
                         ? 'var(--dsw-alias-state-error-primary)'
-                        : 'var(--dsw-alias-brand-primary)',
+                        : 'var(--mp-blue)',
+                    transition: 'width .45s ease',
+                    borderRadius: 999,
                   },
                 }),
               ),
@@ -1241,6 +1284,7 @@ window.__ModuleLoader__.load({
       // throws "cannot get property \"remote\" without inject".
       inject: ['slots', 'locale', 'remote', 'remote.settings', 'remote.credentials'],
       apply(ctx) {
+        ensureStyles()
         ctx.effect(() => ctx.locale.register(NS, 'en', EN))
         ctx.effect(() => ctx.locale.register(NS, 'zh', ZH))
         ctx.effect(() => ctx.locale.register(NS, 'ja', JA))
