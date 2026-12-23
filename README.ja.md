@@ -2,7 +2,7 @@
 
 DeepSeek Harness で Mistral のサブスクリプション（Vibe Pro / Team）を利用するためのプラグインです。`mistral-pro` モデルルートの追加、複数アカウントのフェイルオーバー、入力欄ツールバーからの使用量確認に対応しています。
 
-![version](https://img.shields.io/badge/version-0.1.12-555?style=flat-square) ![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.5%20%C2%B7%200.3.x-4c84f4?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square) ![EN · 中 · 日](https://img.shields.io/badge/EN%20%C2%B7%20%E4%B8%AD%20%C2%B7%20%E6%97%A5-555?style=flat-square)
+![version](https://img.shields.io/badge/version-0.1.14-555?style=flat-square) ![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.5%20%C2%B7%200.3.x-4c84f4?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square) ![EN · 中 · 日](https://img.shields.io/badge/EN%20%C2%B7%20%E4%B8%AD%20%C2%B7%20%E6%97%A5-555?style=flat-square)
 
 [中文](README.md) · [English](README.en.md) · [日本語](README.ja.md)
 
@@ -102,9 +102,9 @@ Cookie を使う場合は `GET /subscription`、`GET /api/billing/v2/usage?month
 
 ## 設定項目
 
-- **Accounts**: アカウントの追加・削除、並び替え、有効/無効、API キーの保存（保存して有効化）、疎通テスト
-- **Models**: 表示切り替え、コンテキスト長、最大出力トークン数、既定の推論強度
-- **Advanced**: 自動フェイルオーバー、クールダウン、タイムアウト、カタログ更新、出力上限、プロキシ、ボタンの表示モード、更新間隔、任意の Cookie フォールバック
+- **Accounts**: ヘッダーのチップに接続状態とアカウント数を表示。各アカウント行に有効スイッチ、API キー入力（保存して有効化）、疎通テスト、並び替えを配置。追加は全幅の破線ボタン。
+- **Models**: カードヘッダーにモデル数を表示。検索欄と「表示中のみ」スイッチを並べ、各行でコンテキスト長・最大出力・既定の推論強度を展開。
+- **Advanced**: 折りたたみパネルに自動フェイルオーバー、クールダウン、タイムアウト、カタログ更新、出力上限、プロキシ、ボタンの表示モード、更新間隔、任意の Cookie フォールバック
 
 ![Mistral Pro 設定画面](docs/images/settings-ja.png)
 

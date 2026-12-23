@@ -21,6 +21,7 @@ window.__ModuleLoader__.load({
       sectionTitle: 'Mistral Pro',
       sectionSubtitle: 'Mistral subscription accounts, models and usage',
       accountsTitle: 'Accounts',
+      accountCount: '{n} accounts',
       accountsHint:
         'Requests try accounts from top to bottom. A key that fails authentication, rate limiting or quota is skipped before any text is produced.',
       accountsEmpty: 'No account yet. Add one to start using Mistral models.',
@@ -56,6 +57,7 @@ window.__ModuleLoader__.load({
       saved: 'Saved.',
       saveFailed: 'Could not save: {message}',
       modelsTitle: 'Models',
+      modelCount: '{n} models',
       modelsHint: 'Hidden models disappear from the model selector. Capacity overrides apply to the next request.',
       refreshModels: 'Refresh from Mistral',
       refreshing: 'Refreshing…',
@@ -125,6 +127,7 @@ window.__ModuleLoader__.load({
       sectionTitle: 'Mistral Pro',
       sectionSubtitle: 'Mistral 订阅账号、模型与额度',
       accountsTitle: '账号',
+      accountCount: '{n} 个账号',
       accountsHint: '请求按从上到下的顺序尝试。鉴权失败、限流或额度耗尽的 Key 会在开始输出文字前被跳过。',
       accountsEmpty: '还没有账号，添加一个即可使用 Mistral 模型。',
       addAccount: '添加账号',
@@ -159,6 +162,7 @@ window.__ModuleLoader__.load({
       saved: '已保存。',
       saveFailed: '保存失败：{message}',
       modelsTitle: '模型',
+      modelCount: '{n} 个模型',
       modelsHint: '隐藏的模型不会出现在模型选择器中。容量覆盖从下一次请求开始生效。',
       refreshModels: '从 Mistral 刷新',
       refreshing: '刷新中…',
@@ -228,6 +232,7 @@ window.__ModuleLoader__.load({
       sectionTitle: 'Mistral Pro',
       sectionSubtitle: 'Mistral サブスクリプションのアカウント・モデル・使用量',
       accountsTitle: 'アカウント',
+      accountCount: '{n} アカウント',
       accountsHint:
         'リクエストは上から順に試されます。認証失敗・レート制限・枠の枯渇が起きたキーは、出力が始まる前にスキップされます。',
       accountsEmpty: 'アカウントがありません。追加すると Mistral モデルを使えます。',
@@ -257,6 +262,7 @@ window.__ModuleLoader__.load({
       saved: '保存しました。',
       saveFailed: '保存できませんでした: {message}',
       modelsTitle: 'モデル',
+      modelCount: '{n} モデル',
       modelsHint: '非表示にしたモデルは選択リストから消えます。容量の上書きは次のリクエストから反映されます。',
       refreshModels: 'Mistral から更新',
       refreshing: '更新中…',
@@ -399,6 +405,17 @@ window.__ModuleLoader__.load({
       '.mp-pill{border-radius:999px}',
       '.mp-sheet{animation:mp-in .18s ease-out}',
       '@keyframes mp-in{from{opacity:0;transform:translateY(6px) scale(.985)}to{opacity:1;transform:none}}',
+      '.mp-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:1.5;background:color-mix(in oklab,var(--mp-blue) 14%,transparent);color:var(--mp-blue);white-space:nowrap}',
+      '.mp-chip[data-tone=ok]{background:color-mix(in oklab,var(--dsw-alias-state-success-primary) 16%,transparent);color:var(--dsw-alias-state-success-primary)}',
+      '.mp-chip[data-tone=warn]{background:color-mix(in oklab,var(--dsw-alias-state-warn-primary) 16%,transparent);color:var(--dsw-alias-state-warn-primary)}',
+      '.mp-ui input.mp-switch{appearance:none;-webkit-appearance:none;width:36px;height:20px;border-radius:999px;background:var(--dsw-alias-bg-layer-2);border:1px solid var(--dsw-alias-border-l1);position:relative;cursor:pointer;transition:background .2s,border-color .2s;flex:none;margin:0}',
+      '.mp-ui input.mp-switch:checked{background:var(--mp-blue-strong);border-color:var(--mp-blue-strong)}',
+      '.mp-ui input.mp-switch::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.35);transition:transform .2s}',
+      '.mp-ui input.mp-switch:checked::after{transform:translateX(16px)}',
+      '.mp-add{width:100%;border:1px dashed var(--dsw-alias-border-l2)!important;background:transparent!important;border-radius:10px!important;padding:10px!important;color:var(--dsw-alias-label-secondary)!important}',
+      '.mp-add:hover{background:color-mix(in oklab,var(--dsw-alias-bg-layer-1),var(--mp-blue) 6%)!important;color:var(--dsw-alias-label-primary)!important}',
+      '.mp-chevron{display:inline-block;transition:transform .22s ease;color:var(--dsw-alias-label-secondary);font-size:11px}',
+      'details[open] .mp-chevron{transform:rotate(90deg)}',
       '@media (prefers-reduced-motion:reduce){.mp-ui *,.mp-row{transition:none!important;animation:none!important}}',
     ].join('')
 
@@ -608,6 +625,7 @@ window.__ModuleLoader__.load({
       if (draft === null) return h('p', { style: S.hint }, t('loading'))
 
       const accounts = draft.accounts
+      const configured = accounts.some((account) => state.creds[account.apiKeyEnv]?.configured === true)
       const setAccounts = (next) => setDraft({ ...draft, accounts: next })
       const setUsage = (next) => setDraft({ ...draft, usage: { ...draft.usage, ...next } })
       const setAdvanced = (next) => setDraft({ ...draft, advanced: { ...draft.advanced, ...next } })
@@ -639,15 +657,28 @@ window.__ModuleLoader__.load({
       return h(
         'div',
         { className: 'mp-ui', style: { paddingBottom: 24, width: '100%', minWidth: 0, boxSizing: 'border-box' } },
-        h('h2', { style: { ...S.title, fontSize: 18, marginBottom: 2 } }, t('sectionTitle')),
-        h('p', { style: { ...S.hint, marginBottom: 14 } }, t('sectionSubtitle')),
+        h(
+          'div',
+          { style: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, marginBottom: 14 } },
+          h('div', { style: { minWidth: 0 } },
+            h('h2', { style: { ...S.title, fontSize: 20, marginBottom: 2 } }, t('sectionTitle')),
+            h('p', { style: { ...S.hint, margin: 0 } }, t('sectionSubtitle')),
+          ),
+          h('div', { style: { display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' } },
+            h('span', { className: 'mp-chip', 'data-tone': configured ? 'ok' : 'warn' }, configured ? t('configured') : t('missing')),
+            h('span', { className: 'mp-chip' }, fill(t('accountCount'), { n: accounts.length })),
+          ),
+        ),
         h(Notice, { notice }),
 
         // Accounts
         h(
           'section',
           { style: S.card },
-          h('h3', { style: S.title }, t('accountsTitle')),
+          h('div', { style: { ...S.row, justifyContent: 'space-between', marginBottom: 2 } },
+            h('h3', { style: S.title }, t('accountsTitle')),
+            h('span', { className: 'mp-chip' }, fill(t('accountCount'), { n: accounts.length })),
+          ),
           h('p', { style: S.hint }, t('accountsHint')),
           accounts.length === 0 ? h('p', { style: S.hint }, t('accountsEmpty')) : null,
           accounts.map((account, index) =>
@@ -663,13 +694,14 @@ window.__ModuleLoader__.load({
               })),
               h(
                 'div',
-                { style: { ...S.row, marginTop: 4 } },
-                h('label', { style: { ...S.row, gap: 4 } }, h('input', {
+                { style: { ...S.row, justifyContent: 'space-between', marginTop: 4 } },
+                h('label', { style: { ...S.row, gap: 6 } }, h('input', {
                   type: 'checkbox',
+                  className: 'mp-switch',
                   checked: account.enabled !== false,
                   onChange: (event) => setAccounts(accounts.map((entry, position) => (position === index ? { ...entry, enabled: event.target.checked } : entry))),
                 }), t('enabledLabel')),
-                h('span', { style: state.creds[account.apiKeyEnv]?.configured ? S.ok : S.warn }, state.creds[account.apiKeyEnv]?.configured ? t('configured') : t('missing')),
+                h('span', { className: 'mp-chip', 'data-tone': state.creds[account.apiKeyEnv]?.configured ? 'ok' : 'warn' }, state.creds[account.apiKeyEnv]?.configured ? t('configured') : t('missing')),
               ),
               h(
                 'div',
@@ -723,6 +755,7 @@ window.__ModuleLoader__.load({
             { style: { ...S.row, marginTop: 10 } },
             h('button', {
               style: S.button,
+              className: 'mp-add',
               onClick: () =>
                 setAccounts([
                   ...accounts,
@@ -736,11 +769,14 @@ window.__ModuleLoader__.load({
         h(
           'section',
           { style: S.card },
-          h('h3', { style: S.title }, t('modelsTitle')),
+          h('div', { style: { ...S.row, justifyContent: 'space-between', marginBottom: 2 } },
+            h('h3', { style: S.title }, t('modelsTitle')),
+            h('span', { className: 'mp-chip' }, fill(t('modelCount'), { n: state.models.length })),
+          ),
           h('p', { style: S.hint }, t('modelsHint')),
           h(
             'div',
-            { style: { ...S.row, margin: '8px 0' } },
+            { style: { ...S.row, margin: '10px 0', justifyContent: 'flex-end' } },
             h('button', {
               style: S.button,
               onClick: async () => {
@@ -769,8 +805,9 @@ window.__ModuleLoader__.load({
                     value: modelQuery,
                     onChange: (event) => setModelQuery(event.target.value),
                   }),
-                  h('label', { style: { ...S.row, gap: 4 } }, h('input', {
+                  h('label', { style: { ...S.row, gap: 6 } }, h('input', {
                     type: 'checkbox',
+                    className: 'mp-switch',
                     checked: onlyVisible,
                     onChange: (event) => setOnlyVisible(event.target.checked),
                   }), t('onlyVisible')),
@@ -841,7 +878,10 @@ window.__ModuleLoader__.load({
         h(
           'details',
           { style: S.card },
-          h('summary', { style: { ...S.title, cursor: 'pointer' } }, t('advancedTitle')),
+          h('summary', { style: { ...S.title, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between', listStyle: 'none' } },
+            h('span', null, t('advancedTitle')),
+            h('span', { className: 'mp-chevron' }, '▸'),
+          ),
           h(
             'div',
             { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 10, marginTop: 8 } },

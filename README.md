@@ -2,7 +2,7 @@
 
 在 DeepSeek Harness 中接入 Mistral 订阅（Vibe Pro / Team），提供 `mistral-pro` 模型路由、多账号故障切换和输入框工具栏的额度面板。
 
-![version](https://img.shields.io/badge/version-0.1.12-555?style=flat-square) ![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.5%20%C2%B7%200.3.x-4c84f4?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square) ![EN · 中 · 日](https://img.shields.io/badge/EN%20%C2%B7%20%E4%B8%AD%20%C2%B7%20%E6%97%A5-555?style=flat-square)
+![version](https://img.shields.io/badge/version-0.1.14-555?style=flat-square) ![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.5%20%C2%B7%200.3.x-4c84f4?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square) ![EN · 中 · 日](https://img.shields.io/badge/EN%20%C2%B7%20%E4%B8%AD%20%C2%B7%20%E6%97%A5-555?style=flat-square)
 
 [中文](README.md) · [English](README.en.md) · [日本語](README.ja.md)
 
@@ -102,9 +102,9 @@ Cookie 路径会请求 `GET /subscription`、`GET /api/billing/v2/usage?month=&y
 
 ## 设置项
 
-- **账号**：增删、排序、启停、写入 Key（保存并启用）、连通性测试。
-- **模型**：显示开关、上下文窗口、最大输出、默认思考强度。
-- **高级**：自动容灾、冷却、超时、目录刷新、输出上限、代理、按钮显示模式、刷新间隔，以及可选的 Cookie 兜底。
+- **账号**：页头状态胶囊显示连接与账号数；每个账号一行启用开关、Key 写入（保存并启用）、连通性测试与排序；添加账号为整行虚线按钮。
+- **模型**：卡片头显示模型数量；搜索框与「只看已启用」开关并排；每行可展开上下文窗口、最大输出与默认思考强度。
+- **高级**：折叠面板，含自动容灾、冷却、超时、目录刷新、输出上限、代理、按钮显示模式、刷新间隔，以及可选的 Cookie 兜底。
 
 ![Mistral Pro 设置页](docs/images/settings-zh.png)
 
